@@ -21,3 +21,7 @@ select * from customers where (country = 'UK' or country = 'USA') and age > 30
 select * from customers where (country = 'India' or country = 'Singapore') and age < 30
 select * from customers where (country = 'India' or country = 'UK') and gender = 'Female'
 select * from customers where gender = 'Male' and (country = 'India' or country = 'UK') and age > 30
+select * from customers where age between 25 and 35
+select * from bookings where ticket_price between 40000 and 80000
+select * from payments where amount between 10000 and 50000
+select * from bookings where booking_date between '2025-10-01' and '2025-10-10'
