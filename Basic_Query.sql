@@ -15,3 +15,9 @@ select * from payments where payment_status = 'Successful'
 select * from bookings where ticket_price < 40000
 select * from bookings where booking_status <> 'Cancelled'
 select * from bookings where not booking_status = 'Cancelled'
+select * from payments where payment_method = 'UPI' or payment_method = 'Paypal'
+select * from flights where flight_status = 'Delayed' or flight_status = 'Cancelled'
+select * from customers where (country = 'UK' or country = 'USA') and age > 30
+select * from customers where (country = 'India' or country = 'Singapore') and age < 30
+select * from customers where (country = 'India' or country = 'UK') and gender = 'Female'
+select * from customers where gender = 'Male' and (country = 'India' or country = 'UK') and age > 30
