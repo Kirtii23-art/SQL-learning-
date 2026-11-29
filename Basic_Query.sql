@@ -43,3 +43,35 @@ select * from customers where email like '%gmail.com'
 select * from flights where flight_number like 'AI%'
 select * from flights where flight_number like '_I%'
 select * from customers where first_name like '%i%'
+select * from payments where payment_method = 'UPI' or payment_method = 'Paypal'
+select * from fligts where flight_s
+select * from customers where country in ('India', 'UK', 'USA')
+select * from airlines where country in ('India', 'UAE', 'Germany')
+select * from bookings where travel_class in ('Business', 'First class')
+select * from bookings where booking_status in('pending', 'confirmed')
+select * from payments where payment_method = 'UPI' or payment_method = 'PayPal' and payment_status = 'Successful' or payment_status = 'Pending'
+SELECT column_names
+FROM table1
+INNER JOIN table2
+ON table1.common_column = table2.common_column;
+Alises - as
+select c.first_name, c.last_name, b.booking_id, b.travel_class, b.ticket_price
+from customers as c inner join bookings as b on c.customer_id = b.customer_id 
+select b.booking_id, b.travel_class, b.ticket_price, f.flight_number, f.flight_status
+from bookings as b inner join flights as f on b.flight_id = f.flight_id
+select a.airline_name, a.country, f.flight_number, f.aircraft_type, f.flight_status
+from airlines as a inner join flights as f on a.airline_id = f.airline_id
+select b.ticket_price, b.booking_status, p.payment_method, p.payment_status, p.amount
+from bookings as b inner join payments as p on b.booking_id = p.booking_id
+SELECT
+    c.customer_id,
+    c.first_name,
+    c.last_name,
+    b.booking_id,
+    b.travel_class,
+    b.ticket_price
+FROM customers c
+LEFT JOIN bookings b
+ON c.customer_id = b.customer_id;
+select b.customer_id, b.travel_class, b.ticket_price, b.booking_status, p.payment_method, p.payment_status, p.amount
+from bookings as b left join payments as p on b.booking_id = p.booking_id
