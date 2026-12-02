@@ -75,3 +75,93 @@ LEFT JOIN bookings b
 ON c.customer_id = b.customer_id;
 select b.customer_id, b.travel_class, b.ticket_price, b.booking_status, p.payment_method, p.payment_status, p.amount
 from bookings as b left join payments as p on b.booking_id = p.booking_id
+SELECT
+    a.airport_name,
+    a.city,
+    a.airport_code,
+    f.flight_number,
+    f.departure_time,
+    f.flight_status
+FROM flights f
+RIGHT JOIN airports a
+ON f.source_airport_id = a.airport_id;
+SELECT
+    a.airport_name,
+    a.city,
+    a.airport_code,
+    f.flight_number,
+    f.arrival_time,
+    f.flight_status
+FROM flights f
+RIGHT JOIN airports a
+ON f.destination_airport_id = a.airport_id;
+SELECT
+    a.airport_name,
+    a.city,
+    a.airport_code,
+    f.flight_number,
+    f.arrival_time,
+    f.flight_status
+FROM flights f
+RIGHT JOIN airports a
+ON f.source_airport_id = a.airport_id
+where f.flight_id is null;
+select
+c.first_name,
+c.last_name,
+c.email,
+c.gender,
+b.booking_id,
+b.flight_id,
+booking_status
+from bookings b
+right join customers c
+on b.customer_id = c.customer_id;
+SELECT
+    a.airport_name,
+    a.city,
+    a.airport_code,
+    f.flight_number,
+    f.arrival_time,
+    f.flight_status
+FROM flights f
+RIGHT JOIN airports a
+ON f.destination_airport_id = a.airport_id
+where f.flight_id is null;
+SELECT
+    a.airport_name,
+    a.city,
+    a.airport_code,
+    f.flight_number,
+    f.departure_time,
+    f.flight_status
+FROM airports a
+FULL OUTER JOIN flights f
+ON a.airport_id = f.source_airport_id;
+select
+b.booking_id,
+b.booking_date,
+b.travel_class,
+b.booking_status,
+b.ticket_price,
+c.first_name,
+c.customer_id,
+c.last_name,
+c.gender
+from customers c
+full outer join bookings b 
+on c.customer_id = b.customer_id;
+SELECT
+    alias1.column_name,
+    alias2.column_name
+FROM table_name alias1
+JOIN table_name alias2
+ON alias1.common_column = alias2.common_column;
+SELECT
+    c1.first_name AS customer_1,
+    c2.first_name AS customer_2,
+    c1.country
+FROM customers c1
+INNER JOIN customers c2
+ON c1.country = c2.country
+AND c1.customer_id < c2.customer_id;
